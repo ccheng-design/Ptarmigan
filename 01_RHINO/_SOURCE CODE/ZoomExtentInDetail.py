@@ -55,8 +55,8 @@ def ZoomExtentInDetail():
         mode = choose_option()
 
     details=[]
-    SF = [1,2,4,8,12,16,24,32,48,64,96,128,192,384]
-    DS = [1,2,4,8,12,16,24,32,48,64,96,128,192,384]
+    SF = [1,2,3,4,8,12,16,24,32,48,64,96,128,192,384]
+    DS = [1,2,3,4,8,12,16,24,32,48,64,96,128,192,384]
 
 
     #RECIPROCAL OF THE SCALE FACTOR TO DRAWING SCALE FACTOR (FRACTIONAL)
@@ -75,6 +75,7 @@ def ZoomExtentInDetail():
     for i in details:
 
         test=rs.CurrentDetail(layout=currentView,detail=i,return_name=False)
+        print(test)
 
         detailObj = sc.doc.Objects.FindId(i)
 
