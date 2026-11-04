@@ -3,7 +3,7 @@
   "shortcuts": [
     {
       "colorName": "Basic Groups",
-      "library": "DefaultColorLib",
+      "library": "CC_Org",
       "shortcut": "F7",
       "colorData": {
         "Name": "Basic Groups",
@@ -15,7 +15,7 @@
     },
     {
       "colorName": "Parameters",
-      "library": "DefaultColorLib",
+      "library": "CC_Org",
       "shortcut": "F10",
       "colorData": {
         "Name": "Parameters",
@@ -27,7 +27,7 @@
     },
     {
       "colorName": "Reference Geometry",
-      "library": "DefaultColorLib",
+      "library": "CC_Org",
       "shortcut": "F11",
       "colorData": {
         "Name": "Reference Geometry",
@@ -39,7 +39,7 @@
     },
     {
       "colorName": "Outputs",
-      "library": "DefaultColorLib",
+      "library": "CC_Org",
       "shortcut": "F9",
       "colorData": {
         "Name": "Outputs",
@@ -51,7 +51,7 @@
     },
     {
       "colorName": "Inputs",
-      "library": "DefaultColorLib",
+      "library": "CC_Org",
       "shortcut": "F8",
       "colorData": {
         "Name": "Inputs",
