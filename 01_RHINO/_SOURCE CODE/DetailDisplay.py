@@ -17,8 +17,9 @@ def DetailDisplay():
     if ids is None:
         return
 
-    #String box to type display name
-    displayModeName = rs.StringBox("Display Mode Name","Shaded","Display Mode")
+    #Listbox and retrieving names of the display modes
+    modes = rs.ViewDisplayModes(True)
+    displayModeName = rs.ListBox(modes, "Display Modes")
     if displayModeName is None:
         return
 
@@ -29,6 +30,7 @@ def DetailDisplay():
         detail_id=ids[0]
 
         detail=sc.doc.Objects.FindId(detail_id)
+
 
 
         mode=Rhino.Display.DisplayModeDescription.FindByName(displayModeName)
