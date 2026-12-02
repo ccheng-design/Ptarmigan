@@ -118,6 +118,11 @@
           }
         }
       },
+      "description": "Names objects based on a given selection order. Prompts a naming convention and the starting value (default is 1) and a step value (default is 1). \r\n\r\n*For now, it only accepts integers and not numbers with decimals.\r\n*You must delete layers created with this command to re-run with same naming convention.",
+      "helpUri": {
+        "light": "https://clarkchengdesign.gitbook.io/documentation#autoname",
+        "dark": "https://clarkchengdesign.gitbook.io/documentation#autoname"
+      },
       "box": {
         "id": "9884c5a6-20e5-4930-9b06-f15f86ab6ce2",
         "imageId": "d41c45e2-2194-4205-99e6-2deee357cb57"
