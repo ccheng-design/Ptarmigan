@@ -716,6 +716,15 @@
           }
         }
       }
+    },
+    {
+      "id": "5932a11f-1a27-45d8-b3ba-4ff209c2c1bf",
+      "language": {
+        "id": "mcneel.pythonnet.python",
+        "version": "3.9.10"
+      },
+      "title": "DetailNumber",
+      "uri": "_SOURCE CODE/DetailNumber.py"
     }
   ],
   "libraries": [
