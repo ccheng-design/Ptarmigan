@@ -16,7 +16,11 @@ import numpy as np
 def HideInAllDetails():
 
   objs=rs.GetObject("Select Object to Hide")
+  if objs is None:
+    return
+
   rh_obj = sc.doc.Objects.FindId(objs)
+  
 
   pageview = sc.doc.Views.GetPageViews()
   pagenames = []
@@ -26,10 +30,8 @@ def HideInAllDetails():
   pagenum = []
   pagenames = []
 
-  test = []
 
   for page in pageview:
-    test.append(page.PageName)
     names = page.PageName
     pagenum.append(page.PageNumber)
     pageid = page.GetDetailViews()
@@ -48,6 +50,12 @@ def HideInAllDetails():
   checkboxResult = rs.CheckListBox(pagenames,"Layout Names")
 
   vertical_flip = [item[1] for item in checkboxResult]
+
+  if sum(vertical_flip) == 0:
+    print("No Pages are Selected")
+    return
+
+
 
   print(vertical_flip)
 
