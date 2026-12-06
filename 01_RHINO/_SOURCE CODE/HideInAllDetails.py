@@ -12,6 +12,8 @@ import Rhino
 def HideInAllDetails():
 
     objs=rs.GetObject("Select Object to Hide")
+    if objs is None:
+      return
     rh_obj = sc.doc.Objects.FindId(objs)
     details=rs.ObjectsByType(32768)
 
