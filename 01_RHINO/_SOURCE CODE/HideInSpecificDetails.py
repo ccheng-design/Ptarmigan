@@ -11,16 +11,11 @@ import System.Collections.Generic
 import Rhino
 import numpy as np
 
-#only works for rhino 8, waiting for rhino 9 to fix
-
 def HideInAllDetails():
 
-  objs=rs.GetObject("Select Object to Hide")
+  objs=rs.GetObjects("Select Objects to Hide")
   if objs is None:
     return
-
-  rh_obj = sc.doc.Objects.FindId(objs)
-  
 
   pageview = sc.doc.Views.GetPageViews()
   pagenames = []
@@ -34,7 +29,7 @@ def HideInAllDetails():
   for page in pageview:
     names = page.PageName
     pagenum.append(page.PageNumber)
-    pageid = page.GetDetailViews()
+    pageid = page.GetDetailViews() or []
     pageGuid.append(pageid)
 
     Id = page.ActiveViewportID
@@ -48,6 +43,9 @@ def HideInAllDetails():
 
 
   checkboxResult = rs.CheckListBox(pagenames,"Layout Names")
+
+  if checkboxResult is None:
+    return
 
   vertical_flip = [item[1] for item in checkboxResult]
 
@@ -68,17 +66,20 @@ def HideInAllDetails():
           indices.append(i)
   print(indices)
 
-  for i in indices:
-    p = pageview[i]
-    isolDet = p.GetDetailViews()
-    for i in isolDet:
-      attributes = rh_obj.Attributes
+  for obj in objs:
+    rh_obj = sc.doc.Objects.FindId(obj)
+    if rh_obj is None:
+      continue
 
-      attributes.AddHideInDetailOverride(i.Id)
-      rh_obj.CommitChanges()
+    attributes = rh_obj.Attributes
+    for i in indices:
+      for detail in pageGuid[i]:
+        if Rhino.RhinoApp.ExeVersion >= 9:
+          attributes.AddActiveInViewportOverride(detail.Id, False)
+        else:
+          attributes.AddHideInDetailOverride(detail.Id)
 
-        
-
+    rh_obj.CommitChanges()
 
   sc.doc.Views.Redraw()
 
