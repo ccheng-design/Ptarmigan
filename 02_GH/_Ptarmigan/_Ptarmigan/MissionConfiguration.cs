@@ -6,7 +6,7 @@ using Rhino.Geometry;
 
 namespace _Ptarmigan
 {
-    public class MissionConfiguration : GH_Component
+    public class MissionConfiguration : _Ptarmigan.DroneComponent
     {
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
@@ -43,7 +43,7 @@ namespace _Ptarmigan
         /// This is the method that actually does the work.
         /// </summary>
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
-        protected override void SolveInstance(IGH_DataAccess DA)
+        protected override void SolveDrone(IGH_DataAccess DA)
         {
             //MISSION CONFIG
 
@@ -64,27 +64,6 @@ namespace _Ptarmigan
 
 
 
-            //Header Section
-            string header = @"<?xml version=""1.0"" encoding=""UTF-8""?>" +
-            Environment.NewLine +
-            @"<kml xmlns=""http://www.opengis.net/kml/2.2"" xmlns:wpml=""http://www.uav.com/wpmz/1.0.2"">" + Environment.NewLine;
-
-
-            //Document
-            string document = @"    <Document>
-        <wpml:missionConfig>
-            <wpml:flyToWaylineMode>" + flyToWaylineMode + @"</wpml:flyToWaylineMode>
-            <wpml:finishAction>" + finishAction + @"</wpml:finishAction>
-            <wpml:exitOnRCLost>" + exitOnRCLost + @"</wpml:exitOnRCLost>
-            <wpml:executeRCLostAction>" + executeRCLostAction + @"</wpml:executeRCLostAction>
-            <wpml:globalTransitionalSpeed>" + globalTransitionalSpeed + @"</wpml:globalTransitionalSpeed>
-            <wpml:droneInfo>
-                <wpml:droneEnumValue>68</wpml:droneEnumValue>
-                <wpml:droneSubEnumValue>0</wpml:droneSubEnumValue>
-            </wpml:droneInfo>
-        </wpml:missionConfig>";
-
-
             //Settings
             string settingmode =
             flyToWaylineMode + Environment.NewLine +
@@ -94,7 +73,17 @@ namespace _Ptarmigan
             globalTransitionalSpeed + " m/s";
 
 
-            string missionConfig = header + document;
+            string missionConfig;
+            try
+            {
+                missionConfig = DjiWaylines.Mission(flyToWaylineMode, finishAction,
+                    exitOnRCLost, executeRCLostAction, globalTransitionalSpeed);
+            }
+            catch (ArgumentException ex)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, ex.Message);
+                return;
+            }
 
             string settings = settingmode;
 

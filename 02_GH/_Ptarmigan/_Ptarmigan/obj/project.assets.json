@@ -2547,15 +2547,6 @@
         "runtime": {
           "lib/netstandard1.3/System.Xml.XmlSerializer.dll": {}
         }
-      },
-      "Heron/1.0.0": {
-        "type": "project",
-        "compile": {
-          "bin/placeholder/Heron.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Heron.dll": {}
-        }
       }
     }
   },
@@ -5997,11 +5988,6 @@
         "system.xml.xmlserializer.4.3.0.nupkg.sha512",
         "system.xml.xmlserializer.nuspec"
       ]
-    },
-    "Heron/1.0.0": {
-      "type": "project",
-      "path": "../../../../Heron/Heron/Heron.csproj",
-      "msbuildProject": "../../../../Heron/Heron/Heron.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -6009,7 +5995,6 @@
       "GDAL >= 3.12.1",
       "GDAL.Native >= 3.12.1",
       "Grasshopper >= 8.29.26063.11001",
-      "Heron >= 1.0.0",
       "MeshLib >= 3.1.1.92",
       "Microsoft.Extensions.Configuration >= 10.0.5",
       "Microsoft.Extensions.Configuration.Binder >= 10.0.5",
@@ -6024,23 +6009,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Clark Cheng\\.nuget\\packages\\": {},
+    "C:\\Users\\Cchengg\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "G:\\Architectural Templates\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\_Ptarmigan.csproj",
+      "projectUniqueName": "C:\\Users\\Cchengg\\Desktop\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\_Ptarmigan.csproj",
       "projectName": "_Ptarmigan",
-      "projectPath": "G:\\Architectural Templates\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\_Ptarmigan.csproj",
-      "packagesPath": "C:\\Users\\Clark Cheng\\.nuget\\packages\\",
-      "outputPath": "G:\\Architectural Templates\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\obj\\",
+      "projectPath": "C:\\Users\\Cchengg\\Desktop\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\_Ptarmigan.csproj",
+      "packagesPath": "C:\\Users\\Cchengg\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Cchengg\\Desktop\\Ptarmigan\\02_GH\\_Ptarmigan\\_Ptarmigan\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Clark Cheng\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Cchengg\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -6049,17 +6034,14 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0-windows": {
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
-          "projectReferences": {
-            "G:\\Architectural Templates\\Heron\\Heron\\Heron.csproj": {
-              "projectPath": "G:\\Architectural Templates\\Heron\\Heron\\Heron.csproj"
-            }
-          }
+          "projectReferences": {}
         }
       },
       "warningProperties": {
@@ -6075,7 +6057,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.300"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net8.0-windows": {
@@ -6154,15 +6136,15 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[8.0.29, 8.0.29]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.NETCore.App.Ref",
-            "version": "[8.0.29, 8.0.29]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[8.0.29, 8.0.29]"
+            "version": "[8.0.34, 8.0.34]"
           }
         ],
         "frameworkReferences": {
@@ -6173,7 +6155,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Heron
 {
-    public class SetEAP : GH_Component
+    public class SetEAP : _Ptarmigan.DroneComponent
     {
         //Class Constructor
         public SetEAP() : base("Set EarthAnchorPoint", "SetEAP", "Set the Rhino EarthAnchorPoint using either an address or Lat/Lon coordinates", "Ptarmigan","Drone")
@@ -32,8 +32,13 @@ namespace Heron
             pManager.AddTextParameter("Earth Anchor Point", "EAP", "EarthAnchorPoint Longitude/Latitude", GH_ParamAccess.item);
         }
 
-        protected override void SolveInstance(IGH_DataAccess DA)
+        protected override void SolveDrone(IGH_DataAccess DA)
         {
+            if (Rhino.RhinoDoc.ActiveDoc == null)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Open a Rhino document first.");
+                return;
+            }
             string latString = string.Empty;
             string lonString = string.Empty;
             double lat = Double.NaN;
@@ -54,8 +59,14 @@ namespace Heron
             {
                 EarthAnchorPoint ePt = new EarthAnchorPoint();
 
-                lat = Heron.Convert.DMStoDDLat(latString);
-                lon = Heron.Convert.DMStoDDLon(lonString);
+                if ((string.IsNullOrWhiteSpace(latString) != string.IsNullOrWhiteSpace(lonString)) ||
+                    (string.IsNullOrWhiteSpace(address) && string.IsNullOrWhiteSpace(latString)))
+                {
+                    AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Supply an address or both latitude and longitude.");
+                    return;
+                }
+                lat = Heron.Convert.DMStoDDLat(latString ?? "");
+                lon = Heron.Convert.DMStoDDLon(lonString ?? "");
 
                 if (Double.IsNaN(lat) && !string.IsNullOrEmpty(latString))
                 {
@@ -73,10 +84,10 @@ namespace Heron
 
                 if (!string.IsNullOrEmpty(address) && string.IsNullOrEmpty(latString) && string.IsNullOrEmpty(lonString))
                 {
-                    string output = Heron.Convert.HttpToJson("https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?Address=" + address + "&f=pjson");
+                    string output = Heron.Convert.HttpToJson("https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?Address=" + Uri.EscapeDataString(address) + "&f=pjson");
                     JObject ja = JObject.Parse(output);
 
-                    if (ja["candidates"].Count() < 1)
+                    if (ja["candidates"] is not JArray candidates || candidates.Count == 0)
                     {
                         AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No Cadidate location found for this address");
                         DA.SetData("Earth Anchor Point", lonlatString);

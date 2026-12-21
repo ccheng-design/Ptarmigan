@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace Heron
 {
-    public class ImportTopo : GH_Component
+    public class ImportTopo : _Ptarmigan.DroneComponent
     {
         public ImportTopo() : base("Import Topo", "ImportTopo", "Create a topographic mesh from a raster file (IMG, HGT, ASCII, DEM, TIF, etc) clipped to a boundary", "Ptarmigan", "Drone")
         {
@@ -34,27 +34,43 @@ namespace Heron
 
         }
 
-        protected override void SolveInstance(IGH_DataAccess DA)
+        protected override void SolveDrone(IGH_DataAccess DA)
         {
+            if (Rhino.RhinoDoc.ActiveDoc == null)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Open a Rhino document first.");
+                return;
+            }
             List<Curve> boundary = new List<Curve>();
             DA.GetDataList<Curve>(0, boundary);
 
             List<string> IMG_files = new List<string>();
-            DA.GetDataList<string>(1, IMG_files);
+            if (!DA.GetDataList<string>(1, IMG_files) || IMG_files.Count == 0 ||
+                IMG_files.Exists(path => string.IsNullOrWhiteSpace(path) ||
+                    (!path.StartsWith("/vsi", StringComparison.Ordinal) && !System.IO.File.Exists(path))))
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Select readable topography raster files.");
+                return;
+            }
+            if (boundary.Exists(c => c == null || !c.IsValid))
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Invalid topography boundary.");
+                return;
+            }
 
-            Heron.GdalConfiguration.ConfigureGdal();
-            OSGeo.GDAL.Gdal.AllRegister();
+            _Ptarmigan.MapRuntime.EnsureLoaded();
+
 
             /// Allow stitching of multiple topo raster files to avoid gaps between
             string combinedVRT = "/vsimem/combined.tif";
             Dataset datasource = Gdal.BuildVRT(combinedVRT, IMG_files.ToArray(), null, null, null);
 
             //Dataset datasource = Gdal.Open(IMG_file, Access.GA_ReadOnly);
-            OSGeo.GDAL.Driver drv = datasource.GetDriver();
+
 
             if (datasource == null)
             {
-                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "The vector datasource was unreadable by this component. It may not a valid file type for this component or otherwise null/empty.");
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "GDAL could not open the raster dataset.");
                 return;
             }
 
@@ -122,8 +138,7 @@ namespace Heron
             OSGeo.OSR.SpatialReference heronSRS = new OSGeo.OSR.SpatialReference("");
             heronSRS.SetFromUserInput(HeronSRS.Instance.SRS);
             AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, "Heron's Spatial Spatial Reference System (SRS): " + HeronSRS.Instance.SRS);
-            int heronSRSInt = Int16.Parse(heronSRS.GetAuthorityCode(null));
-            Message = "EPSG:" + heronSRSInt;
+            Message = "EPSG:" + (heronSRS.GetAuthorityCode(null) ?? "custom");
 
             ///Apply EAP to HeronSRS
             Transform heronToUserSRSTransform = Heron.Convert.GetUserSRSToHeronSRSTransform(heronSRS);
@@ -236,6 +251,11 @@ namespace Heron
                     var verticalCorrection = 1.0;
                     if (sr.IsVertical() == 0) { verticalCorrection = 1 / linearUnits; }
                      
+                    if (clippedDataset == null || clippedDataset.RasterCount < 1)
+                    {
+                        AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "No raster data for the selected boundary.");
+                        continue;
+                    }
                     Band band = clippedDataset.GetRasterBand(1);
                     width = clippedDataset.RasterXSize;
                     height = clippedDataset.RasterYSize;
