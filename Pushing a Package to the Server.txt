@@ -4,7 +4,7 @@
 
 
 
-C:\Windows\System32>cd C:\Program Files\Rhino 8\System
+C:\Windows\System32>cd C:\Program Files\Rhino 9\System
 
 C:\Program Files\Rhino 8\System>yak login
 Your browser has been opened to visit:
@@ -17,7 +17,7 @@ Logged in as cchengg@umich.edu on https://yak.rhino3d.com/.
 
 C:\Program Files\Rhino 8\System>cd C:\Users\C.Cheng
 
-C:\Users\C.Cheng>"C:\Program Files\Rhino 8\System\Yak.exe" push "ptarmigan-0.1.4343-beta+9410-rh8-any.yak"
+C:\Users\C.Cheng>"C:\Program Files\Rhino 9\System\Yak.exe" push "ptarmigan-0.1.1-rh9-any.yak"
 Could not find file "C:\Users\C.Cheng\ptarmigan-0.1.4343-beta+9410-rh8-any.yak"
 
 C:\Users\C.Cheng>dir *.yak
@@ -40,3 +40,6 @@ name:          Ptarmigan
 version:       0.1.9547-beta+28982 (prerelease)
 rhino version: rh8
 platform:      any
+
+
+"C:\Program Files\Rhino 9\System\Yak.exe" yank Ptarmigan 0.1.0-beta
