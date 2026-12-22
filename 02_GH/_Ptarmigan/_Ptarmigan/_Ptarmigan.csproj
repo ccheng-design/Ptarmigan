@@ -241,11 +241,19 @@
     <PackageReference Include="System.Drawing.Common" Version="10.0.5" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\Heron\Heron\Heron.csproj" />
+    <ProjectReference Include="..\..\..\..\Heron\Heron\Heron.csproj" Condition="Exists('..\..\..\..\Heron\Heron\Heron.csproj')" />
+    <Reference Include="Heron" Condition="!Exists('..\..\..\..\Heron\Heron\Heron.csproj')">
+      <HintPath>lib\Heron.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <!-- Debug runs use the locally installed Heron height grid. Keep it out of release packages. -->
+    <None Include="$(APPDATA)\McNeel\Rhinoceros\packages\9.0\Heron\0.5.1\gdal\share\egm08_25.gtx"
+          Condition="'$(Configuration)' == 'Debug' and Exists('$(APPDATA)\McNeel\Rhinoceros\packages\9.0\Heron\0.5.1\gdal\share\egm08_25.gtx')"
+          Link="gdal\share\egm08_25.gtx" CopyToOutputDirectory="PreserveNewest" />
     <Reference Include="Clipper2Lib">
-      <HintPath>C:\Users\Clark\Desktop\Clipper2Lib.dll</HintPath>
+      <HintPath>Clipper2Lib.dll</HintPath>
     </Reference>
     <Reference Include="MRDotNet">
       <HintPath>lib\MeshLib\MRDotNet.dll</HintPath>

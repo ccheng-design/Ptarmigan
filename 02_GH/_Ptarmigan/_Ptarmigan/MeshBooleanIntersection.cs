@@ -50,7 +50,7 @@ namespace _Ptarmigan
             public static MR.Const_Mesh RhinoMeshToConstMesh(Rhino.Geometry.Mesh rhMesh)
             {
                 var mesh = RhinoMeshToMrMesh(rhMesh);
-                return mesh == null ? null : new MR.Const_Mesh(mesh);
+                return mesh is null ? null : new MR.Const_Mesh(mesh);
             }
 
             public static MR.Mesh RhinoMeshToMrMesh(Rhino.Geometry.Mesh rhMesh)
@@ -92,7 +92,7 @@ namespace _Ptarmigan
 
         public static Rhino.Geometry.Mesh MrMeshToRhinoMesh(MR.Mesh mrMesh)
         {
-            if (mrMesh == null)
+            if (mrMesh is null)
                 return null;
 
             var rhMesh = new Rhino.Geometry.Mesh();
@@ -103,6 +103,7 @@ namespace _Ptarmigan
             for (ulong i = 0; i < verts.size(); i++)
             {
                 var v = verts[new MR.VertId(i)];
+                rhMesh.Vertices.Add(v.x, v.y, v.z);
             }
 
 
@@ -123,6 +124,7 @@ namespace _Ptarmigan
             }
 
             rhMesh.Vertices.CombineIdentical(true, true);
+            rhMesh.Faces.CullDegenerateFaces();
             rhMesh.Vertices.CullUnused();
             rhMesh.Normals.ComputeNormals();
             rhMesh.Compact();

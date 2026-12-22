@@ -11,10 +11,16 @@ import Rhino
 
 def HideInAllDetails():
 
-    objs=rs.GetObject("Select Object to Hide")
+    objs=rs.GetObjects("Select Objects to Hide")
     if objs is None:
       return
-    rh_obj = sc.doc.Objects.FindId(objs)
+
+    rhino_obj = []
+    for objects in objs:
+      rh_obj = sc.doc.Objects.FindId(objects)
+      rhino_obj.append(rh_obj)
+
+
     details=rs.ObjectsByType(32768)
 
     print(details)
@@ -22,12 +28,13 @@ def HideInAllDetails():
     for detail in details:
         
         
-        #active viewport
-        #i = sc.doc.Views.ActiveView.ActiveViewportID
-        attributes = rh_obj.Attributes
+        for i in rhino_obj:
 
-        attributes.AddHideInDetailOverride(detail)
-        rh_obj.CommitChanges()
+          attributes = i.Attributes
+
+          attributes.AddHideInDetailOverride(detail)
+          i.CommitChanges()
+          sc.doc.Views.Redraw()
 
     sc.doc.Views.Redraw()
 

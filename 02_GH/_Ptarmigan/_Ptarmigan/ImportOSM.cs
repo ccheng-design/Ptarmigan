@@ -21,7 +21,7 @@ using OsmSharp.Tags;
 
 namespace Heron
 {
-    public class ImportOSM : GH_Component
+    public class ImportOSM : _Ptarmigan.DroneComponent
     {
         public ImportOSM()
           : base("ImportOSM", "ImOSM",
@@ -58,14 +58,23 @@ namespace Heron
         /// This is the method that actually does the work.
         /// </summary>
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
-        protected override void SolveInstance(IGH_DataAccess DA)
+        protected override void SolveDrone(IGH_DataAccess DA)
         {
+            if (Rhino.RhinoDoc.ActiveDoc == null)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Open a Rhino document first.");
+                return;
+            }
             ///Gather GHA inputs
             Curve boundary = null;
             DA.GetData<Curve>(0, ref boundary);
 
             string osmFilePath = string.Empty;
-            DA.GetData<string>("OSM Data Location", ref osmFilePath);
+            if (!DA.GetData<string>("OSM Data Location", ref osmFilePath) || !File.Exists(osmFilePath))
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Select an existing OSM XML file.");
+                return;
+            }
 
             List<string> filterWords = new List<string>();
             DA.GetDataList<string>(2, filterWords);
@@ -79,17 +88,17 @@ namespace Heron
             Transform xformFromMetric = new Transform(scaleFromMetric);
 
             ///GDAL setup
-            Heron.GdalConfiguration.ConfigureOgr();
-            Heron.GdalConfiguration.ConfigureGdal();
+            _Ptarmigan.MapRuntime.EnsureLoaded();
 
             ///Set transform from input spatial reference to Heron spatial reference
             OSGeo.OSR.SpatialReference heronSRS = new OSGeo.OSR.SpatialReference("");
             heronSRS.SetFromUserInput(HeronSRS.Instance.SRS);
+            heronSRS.SetAxisMappingStrategy(OSGeo.OSR.AxisMappingStrategy.OAMS_TRADITIONAL_GIS_ORDER);
             OSGeo.OSR.SpatialReference osmSRS = new OSGeo.OSR.SpatialReference("");
             osmSRS.SetFromUserInput("WGS84");
+            osmSRS.SetAxisMappingStrategy(OSGeo.OSR.AxisMappingStrategy.OAMS_TRADITIONAL_GIS_ORDER);
             AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, "Heron's Spatial Spatial Reference System (SRS): " + HeronSRS.Instance.SRS);
-            int heronSRSInt = Int16.Parse(heronSRS.GetAuthorityCode(null));
-            Message = "EPSG:" + heronSRSInt;
+            Message = "EPSG:" + (heronSRS.GetAuthorityCode(null) ?? "custom");
 
             ///Apply EAP to HeronSRS
             Transform userSRSToModelTransform = Heron.Convert.GetUserSRSToHeronSRSTransform(heronSRS);
@@ -172,7 +181,12 @@ namespace Heron
                     List<Tag> tags = new List<Tag>();
                     foreach (string term in filterKeyValue)
                     {
-                        string[] kv = term.Split(',');
+                        var kv = term?.Split(new[] { ',' }, 2);
+                        if (kv == null || kv.Length != 2 || string.IsNullOrWhiteSpace(kv[0]) || string.IsNullOrWhiteSpace(kv[1]))
+                        {
+                            AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Use field,value for each OSM filter.");
+                            return;
+                        }
                         Tag tag = new Tag(kv[0], kv[1]);
                         tags.Add(tag);
                     }

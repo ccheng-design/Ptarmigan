@@ -18,7 +18,7 @@ using OSGeo.OSR; // Manifest serialization
 
 namespace Heron
 {
-    public class Google3DTilesAoi : GH_Component
+    public class Google3DTilesAoi : _Ptarmigan.DroneComponent
     {
         // Progress tracking
         private bool isDownloading = false;
@@ -130,17 +130,16 @@ namespace Heron
             return base.Read(reader);
         }
 
-        protected override void SolveInstance(IGH_DataAccess da)
+        protected override void SolveDrone(IGH_DataAccess da)
         {
-            var doc = RhinoDoc.ActiveDoc;
-            double modelTol = doc != null ? doc.ModelAbsoluteTolerance : 0.01;
-
-            // Set up GDAL/OGR
-            Heron.GdalConfiguration.ConfigureGdal();
-
-            // Make sure global HeronSRS is being used.
-            GeoUtils.SetSpatialReferences();
-
+            var activeDoc = RhinoDoc.ActiveDoc;
+            if (activeDoc == null)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "No active Rhino document.");
+                SetOutputs(da, new List<string> { "Error: No active Rhino document." }, new List<string>(), new List<Rhino.Geometry.Mesh>(), new List<object>(), string.Empty);
+                return;
+            }
+            double modelTol = activeDoc.ModelAbsoluteTolerance;
             Curve boundary = null;
             int maxLod = 4;
             string cacheFolder = null;
@@ -207,6 +206,17 @@ namespace Heron
                 return;
             }
 
+            var eap = activeDoc.EarthAnchorPoint;
+            if (eap == null || !eap.EarthLocationIsSet())
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "EarthAnchorPoint not set.");
+                SetOutputs(da, new List<string> { "Error: EarthAnchorPoint not set." }, new List<string>(), new List<Rhino.Geometry.Mesh>(), new List<object>(), string.Empty);
+                return;
+            }
+
+
+            _Ptarmigan.MapRuntime.PrepareGoogleTiles();
+            GeoUtils.SetSpatialReferences();
             if (!Directory.Exists(cacheFolder)) Directory.CreateDirectory(cacheFolder);
 
             // Create AOI polyline *before* computing manifest metrics to ensure consistency
@@ -271,21 +281,6 @@ namespace Heron
             else if (!download && clearCacheOption)
             {
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, "Clear Cache option ignored because Download is false.");
-            }
-
-            var activeDoc = RhinoDoc.ActiveDoc;
-            if (activeDoc == null)
-            {
-                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "No active Rhino document.");
-                SetOutputs(da, new List<string> { "Error: No active Rhino document." }, new List<string>(), new List<Rhino.Geometry.Mesh>(), new List<object>(), string.Empty);
-                return;
-            }
-            var eap = activeDoc.EarthAnchorPoint;
-            if (eap == null || !eap.EarthLocationIsSet())
-            {
-                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "EarthAnchorPoint not set.");
-                SetOutputs(da, new List<string> { "Error: EarthAnchorPoint not set." }, new List<string>(), new List<Rhino.Geometry.Mesh>(), new List<object>(), string.Empty);
-                return;
             }
 
             var info = new List<string>();

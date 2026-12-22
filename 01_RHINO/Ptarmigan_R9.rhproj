@@ -18,7 +18,7 @@
   "id": "bcec0fbb-dc7b-4d2f-b3b2-5f4a8dad39ad",
   "identity": {
     "name": "Ptarmigan",
-    "version": "0.1-beta",
+    "version": "0.1.1",
     "publisher": {
       "email": "cchengg@clarkcheng.design",
       "name": "Clark Cheng",
@@ -494,7 +494,7 @@
         "id": "*.*.python",
         "version": "3.*.*"
       },
-      "title": "HideInSpecificDetails",
+      "title": "HideInAllDetails",
       "uri": "_SOURCE CODE/HideInAllDetails.py",
       "description": "Hides selected objects in all details",
       "box": {
