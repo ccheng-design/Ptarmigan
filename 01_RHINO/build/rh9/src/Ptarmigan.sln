@@ -1,7 +1,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{bcec0fbb-dc7b-4d2f-b3b2-5f4a8dad39ad}") = "Ptarmigan", "Ptarmigan\Ptarmigan.csproj", "{dc17e8f7-e92c-4d48-b7c3-4894d6e8a273}"
+Project("{bcec0fbb-dc7b-4d2f-b3b2-5f4a8dad39ad}") = "Ptarmigan", "Ptarmigan\Ptarmigan.csproj", "{515169d6-b2df-47b1-8cbf-aa448cdd73b4}"
 EndProject
 
 Global
@@ -10,9 +10,9 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{dc17e8f7-e92c-4d48-b7c3-4894d6e8a273}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{dc17e8f7-e92c-4d48-b7c3-4894d6e8a273}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{dc17e8f7-e92c-4d48-b7c3-4894d6e8a273}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{dc17e8f7-e92c-4d48-b7c3-4894d6e8a273}.Release|Any CPU.Build.0 = Release|Any CPU
+		{515169d6-b2df-47b1-8cbf-aa448cdd73b4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{515169d6-b2df-47b1-8cbf-aa448cdd73b4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{515169d6-b2df-47b1-8cbf-aa448cdd73b4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{515169d6-b2df-47b1-8cbf-aa448cdd73b4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

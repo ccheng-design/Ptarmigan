@@ -1,6 +1,6 @@
 ---
 name: Ptarmigan
-version: 0.1.1
+version: 0.2.0
 authors:
 - Clark Cheng
 description: Ptarmigan is a C#/Python plugin designed to improve quality of life for designers and fabricators working in computational design environments (like Grasshopper/Rhino). It focuses on streamlining and enhancing the parts of the workflow that tend to be repetitive, time-consuming, or just clunky — especially when it comes to fabrication-oriented processes.
